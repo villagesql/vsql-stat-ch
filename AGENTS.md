@@ -36,7 +36,7 @@ exists** — so after a vanilla `install.villagesql.com` (prebuilt) install, no 
 var is needed at all; just run `./test.sh`. Set the var explicitly to use a
 build tree or a non-default location.
 
-Requirements: SDK **0.0.8+** (its default include tree has the preview headers
+Requirements: SDK **0.0.8+** (it has the preview headers
 and the connect-attrs fields `core/` reads; an older SDK fails to compile) and ClickHouse **23.3+** (clickhouse-c's minimum
 server). Tests are run against ClickHouse 25.8.
 
@@ -77,10 +77,9 @@ git submodule update --init
 ### Dependencies
 
 - VillageSQL Extension Framework SDK — **preview** headers, for the
-  statement_event / thread_worker / sys_var / status_var capabilities. All
-  four are still preview capabilities; as of SDK v0.0.8 (protocol 5) their
-  headers ship in the default `include/` tree, so no
-  `VillageSQL_USE_DEV_HEADERS` opt-in is needed.
+  statement_event / thread_worker / sys_var / status_var capabilities. The
+  build uses the SDK's `include-dev/` headers; the comment above
+  `VillageSQL_USE_DEV_HEADERS` in `CMakeLists.txt` says why.
 - `clickhouse-c` — the native-protocol client, vendored as a submodule
   (header-only; compiled via one TU, `src/clickhouse_c_impl.c`, that defines
   `CHC_IMPLEMENTATION`).

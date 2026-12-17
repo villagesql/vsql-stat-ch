@@ -12,7 +12,9 @@ jobs:
         with:
           submodules: recursive
       - name: Install lz4, zstd and libcurl
-        run: sudo apt-get install -y --no-install-recommends liblz4-dev libzstd-dev libcurl4-openssl-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends liblz4-dev libzstd-dev libcurl4-openssl-dev
       - uses: villagesql/extension-actions/cpp@main
         with:
           extension-name: vsql_stat_ch
