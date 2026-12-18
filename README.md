@@ -32,10 +32,9 @@ Preview. Requires a server started with `--vsql_allow_preview_extensions=ON`.
   talk to anything older (its minimum native-protocol revision is 23.3's). The
   extension is tested against ClickHouse 25.8.
 - **VillageSQL extension SDK 0.0.8 or newer** (`villagesql-extension-sdk-0.0.8`
-  or later under `VillageSQL_BUILD_DIR`). The extension's preview capability
-  headers ship in that SDK's default include tree; against an older SDK (e.g. a
-  0.0.7 prebuilt) the build fails with
-  `fatal error: 'villagesql/preview/statement_event.h' file not found`.
+  or later under `VillageSQL_BUILD_DIR`). Use the SDK of the server that will
+  run the extension: a preview capability can change between versions, and
+  `INSTALL EXTENSION` then fails with `no matching ABI version for capability`.
 
 ## Build
 
