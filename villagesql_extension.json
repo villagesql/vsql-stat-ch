@@ -1,0 +1,49 @@
+{
+  "name": "vsql_stat_ch",
+  "label": "vsql_stat_ch",
+  "version": "0.0.5",
+  "description": "Per-query telemetry streamed to ClickHouse over the native protocol (port 9000)",
+  "maturity": "dev",
+  "license": "GPL-2.0",
+  "author": "VillageSQL Contributors",
+  "build_model": "cmake",
+  "abi_status": "dev",
+  "build_packages": {
+    "apt": [
+      "pkg-config",
+      "libcurl4-openssl-dev",
+      "liblz4-dev",
+      "libzstd-dev"
+    ],
+    "brew": [
+      "pkg-config",
+      "curl",
+      "lz4",
+      "zstd"
+    ]
+  },
+  "runtime_packages": {
+    "apt": [
+      "libcurl4t64",
+      "liblz4-1",
+      "libzstd1"
+    ],
+    "brew": [
+      "curl",
+      "lz4",
+      "zstd"
+    ]
+  },
+  "external_sources": [
+    {
+      "name": "clickhouse-c",
+      "kind": "submodule",
+      "path": "third_party/clickhouse-c"
+    },
+    {
+      "name": "vsql-stat-core",
+      "kind": "submodule",
+      "path": "core"
+    }
+  ]
+}
